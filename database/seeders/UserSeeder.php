@@ -12,10 +12,22 @@ class UserSeeder extends Seeder
      * Run the database seeds.
      */public function run(): void
     {
-        User::create([
-            'name' => 'Admin User',
-            'email' => 'admin@test.com',
-            'password' => Hash::make('123456'),
-        ]);
+
+    User::create([
+        'name' => 'Admin User',
+        'email' => 'admin@test.com',
+        'password' => Hash::make('password123'),
+    ]);
+
+    User::create([
+        'name' => 'Manager User',
+        'email' => 'manager@test.com',
+        'password' => Hash::make('password123'),
+    ]);
+
+    User::create([
+        'name' => 'Developer User',
+        'email' => 'dev@test.com',
+        'password' => Hash::make('password123'),
+    ]);
     }
-}

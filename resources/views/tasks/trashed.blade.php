@@ -1,35 +1,51 @@
 @extends('tasks.parent')
 @section('content')
-<div class="card shadow-sm border-danger">
-    <div class="card-header bg-danger text-white"><h3>سلة المحذوفات (الأرشيف)</h3></div>
-    <div class="card-body p-0">
+<div class="card shadow">
+    <div class="card-header bg-dark text-white"><h5><i class="fas fa-trash"></i> Trash / Archive</h5></div>
+    <div class="card-body">
         <table class="table">
             <thead>
                 <tr>
-                    <th>العنوان</th>
-                    <th>تاريخ الحذف</th>
-                    <th>العمليات</th>
+                    <th>Title</th>
+                    <th>Deleted At</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
-                @forelse($tasks as $task)
+                @foreach($tasks as $task)
                 <tr>
                     <td>{{ $task->title }}</td>
                     <td>{{ $task->deleted_at->diffForHumans() }}</td>
                     <td>
-                        <a href="{{ route('tasks.restore', $task->id) }}" class="btn btn-success btn-sm">استعادة</a>
-                        
-                        <form action="{{ route('tasks.forceDelete', $task->id) }}" method="POST" class="d-inline">
-                            @csrf @method('DELETE')
-                            <button class="btn btn-dark btn-sm">حذف نهائي</button>
-                        </form>
+                        <button onclick="performRestore({{ $task->id }}, this)" class="btn btn-success btn-sm">Restore</button>
+                        <button onclick="performForceDelete({{ $task->id }}, this)" class="btn btn-danger btn-sm">Force Delete</button>
                     </td>
                 </tr>
-                @empty
-                <tr><td colspan="3" class="text-center">لا توجد مهام محذوفة حالياً</td></tr>
-                @endforelse
+                @endforeach
             </tbody>
         </table>
     </div>
 </div>
+@endsection
+
+@section('script')
+<script>
+    function performRestore(id, reference) {
+    axios.get('/tasks/' + id + '/restore')
+    .then(function (response) {
+        toastr.success(response.data.text);
+        reference.closest('tr').remove(); // حذف السطر من جدول الأرشيف
+    });
+}
+
+function performForceDelete(id, reference) {
+    if(confirm('Are you sure? This action cannot be undone!')) {
+        axios.delete('/tasks/' + id + '/force')
+        .then(function (response) {
+            toastr.success(response.data.text);
+            reference.closest('tr').remove();
+        });
+    }
+}
+</script>
 @endsection

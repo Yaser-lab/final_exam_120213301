@@ -8,7 +8,7 @@ class Task extends Model
 {
     use SoftDeletes;
     protected $fillable = ['title', 'description', 'status', 'user_id', 'category_id'];
-
+    protected $dates = ['deleted_at'];
     public function category(){
         return $this->belongsTo(Category::class);
     }

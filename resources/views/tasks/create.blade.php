@@ -19,8 +19,7 @@
                         <div class="row">
                             <div class="col-md-6 mb-4">
                                 <label class="font-weight-bold text-dark">Category Name</label>
-                                <select id="category_id" class="form-control">
-                                    <option value="" disabled selected>-- Select Category --</option>
+                                <select name="category_id" id="category_id" class="form-control">
                                     @foreach($categories as $category)
                                         <option value="{{ $category->id }}">{{ $category->name }}</option>
                                     @endforeach

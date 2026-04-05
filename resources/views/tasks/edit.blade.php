@@ -77,7 +77,6 @@ function performUpdate(id) {
         description: document.getElementById('description').value,
     };
 
-    // نستخدم الرابط الديناميكي للمسار
     axios.put("/tasks/" + id, data)
         .then(function (response) {
             toastr.success(response.data.text);
@@ -86,7 +85,7 @@ function performUpdate(id) {
             }, 1000);
         })
         .catch(function (error) {
-            // عرض رسالة الخطأ من الـ Validator في الكنترولر
+
             toastr.error(error.response.data.text);
         });
 }
